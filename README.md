@@ -2,7 +2,7 @@
 
 Tema unisex del sistema para veterinarias con peluquería: **sitio público con reservas**, **tablero del día**, **carnet digital de la mascota** y **agente de WhatsApp**.
 
-**Estado:** prototipo visual terminado · sistema en diseño, todavía sin construir · **Actualizado:** 2026-12-24
+**Estado:** prototipo visual terminado · la construcción todavía no empieza; esta guía se completa primero · **Actualizado:** 2026-12-24
 
 > **Lomito es un tema, no otro sistema.** Esta arquitectura es la misma de [Trufa](https://github.com/anthony-le1/prototipo-trufa-veterinaria), donde se construye el código. Si algo cambia allá, manda la versión de Trufa.
 
@@ -10,7 +10,11 @@ Tema unisex del sistema para veterinarias con peluquería: **sitio público con 
 
 **Stack:** Next.js (App Router) · TypeScript · Tailwind · shadcn/ui · Supabase (PostgreSQL, RLS, Auth, Storage, Realtime, Edge Functions) · Vercel
 
-## Documentación
+## Contenido
+
+[Qué resuelve](#qué-resuelve) · [Pilares](#pilares) · [Diseño](#diseño) · [Arquitectura](#arquitectura) · [Tecnologías](#tecnologías) · [Módulos](#módulos) · [Roles](#roles) · [Modelo de datos](#modelo-de-datos) · [Seguridad](#seguridad-y-datos-personales) · [Costos](#ambientes-y-costos) · [Plan](#plan-de-construcción)
+
+**En archivos aparte**
 
 - [Base de datos](docs/BASE-DE-DATOS.md): tablas, reglas, permisos y funciones
 - [Decisiones](docs/DECISIONES.md): qué se propone, por qué y qué falta preguntar
@@ -29,6 +33,191 @@ Las citas se anotan en papel, el dueño llama para saber si su mascota está lis
 3. **Un solo sistema, dos diseños.** Lomito y [Trufa](https://github.com/anthony-le1/prototipo-trufa-veterinaria) comparten datos y funciones. El sistema se construye en el repositorio de Trufa y aquí vive el diseño de Lomito.
 4. **Listo para más de un cliente.** Toda tabla de negocio lleva `negocio_id`. Aunque se empiece con una sola peluquería, queda listo para vender el mismo sistema a otra.
 5. **Nada se borra.** Los registros se desactivan o se anulan con motivo. La excepción es el derecho de eliminación de datos personales, que se anonimizan.
+
+## Diseño
+
+> El prototipo es la referencia visual. Esta sección describe cómo es hoy y se actualiza cuando algo cambie. Si no coinciden, manda lo que diga el [registro de cambios](#registro-de-cambios-de-diseño); si el cambio no está anotado, manda el prototipo.
+
+![Animación de la portada de Lomito](docs/pantallas/animacion.gif)
+
+El GIF va a 5 cuadros por segundo para que pese poco; en el prototipo el movimiento es fluido.
+
+**Estilo:** Bento cálido, unisex. El mismo sistema que Trufa con otra personalidad: celeste, durazno y lila, sin rosa. Tobi llega con lodo y se lo baña con el dedo.
+
+**Frase de portada:** Que se ensucie tranquilo.
+
+### Color
+
+![Paleta de Lomito](docs/pantallas/paleta.svg)
+
+| Nombre | Valor | Dónde se usa |
+|---|---|---|
+| `fondo` | `#F7F6F2` | Fondo general |
+| `crema` | `#F4F2EC` | Fondo de la portada |
+| `tinta` | `#22313F` | Azul tinta: texto, botones y bloque oscuro |
+| `tinta-2` | `#34485B` | Azul medio para capas sobre el oscuro |
+| `tinta-suave` | `#54626F` | Texto secundario |
+| `celeste` | `#A9D3E6` | Forma grande de la portada |
+| `lila` | `#DEDAF0` | Bloques claros y pestaña bajo el cursor |
+| `gris` | `#E8E6E1` | Bloques neutros y columnas del tablero |
+| `durazno` | `#F3B68F` | Entrada y detalles |
+| `durazno-claro` | `#FAD4B8` | Forma pequeña de la portada |
+| `azul-cursor` | `#2C6E8F` | Botón bajo el cursor |
+| `blanco` | `#FFFFFF` | Tarjetas y texto sobre la tinta |
+| `borde-control` | `#76858F` | Bordes de fichas y campos |
+
+Contraste calculado con la fórmula de WCAG 2.2:
+
+| Uso | Colores | Contraste | Resultado |
+|---|---|---|---|
+| Texto | `#22313F` sobre `#F7F6F2` | 12,2:1 | Cumple para texto |
+| Texto secundario | `#54626F` sobre `#F7F6F2` | 5,7:1 | Cumple para texto |
+| Botón principal | `#FFFFFF` sobre `#22313F` | 13,2:1 | Cumple para texto |
+| Borde de control | `#76858F` sobre `#F7F6F2` | 3,5:1 | Cumple para controles |
+
+### Tipografía
+
+| Uso | Familia | Peso | Medida |
+|---|---|---|---|
+| Título de portada y logotipo | Gabarito | 900 | `clamp(3rem, 7vw, 7rem)`, interlineado 0.92, espaciado −0.035em |
+| Títulos de bloque | Gabarito | 500 y 600 | Espaciado −0.03em, interlineado 1.02 |
+| Texto | Figtree | 400 a 600 | `1rem`, interlineado 1.5 |
+
+En el sistema se cargan con `next/font`, sin pedirlas a Google desde el navegador.
+
+### Formas y espacios
+
+| Elemento | Valor |
+|---|---|
+| Radio de bloques | 26 px; 22 px en celular |
+| Botones | Píldora de 52 a 56 px de alto |
+| Separación entre bloques | 12 px |
+| Ancho máximo | 1440 px |
+| Cabecera | 72 px, sobre la portada |
+| Bordes | Casi no se usan: los bloques se separan por color |
+| Cortes de pantalla | 1080, 860, 640 y 520 px |
+
+### Portada
+
+Al revés que Trufa: Tobi a la izquierda sobre un círculo celeste y texto a la derecha. Un botón invita a frotarlo. Borde de espuma abajo y burbujas alrededor.
+
+### Pantallas
+
+| | |
+|---|---|
+| ![Inicio de Lomito](docs/pantallas/02-inicio.jpg)<br/>**Inicio.** Reserva, estado en vivo, comparador y accesos | ![Peluquería de Lomito](docs/pantallas/03-pelu.jpg)<br/>**Peluquería.** Elige corte, tamaño, pelaje y extras; el precio se calcula |
+| ![Carnet de Lomito](docs/pantallas/04-carnet.jpg)<br/>**Carnet.** Vacunas, peso y visitas | ![Equipo de Lomito](docs/pantallas/05-equipo.jpg)<br/>**Equipo.** Tablero del día y avisos por WhatsApp |
+
+### Componentes
+
+| Componente | Cómo es |
+|---|---|
+| **Pestañas** | Píldoras; la activa va rellena con la tinta de la marca |
+| **Bloque** | Rectángulo redondeado con un solo tema; foto completa o color plano |
+| **Opciones** | Fichas de servicio, tamaño y hora: borde fino, relleno al elegir |
+| **Tarjeta de corte** | Foto alta con nombre y descripción sobre degradado; marca de selección arriba |
+| **Comparador** | Antes y después con tirador central; se arrastra o se usa con el teclado |
+| **Barra de avance** | Cinco tramos que muestran en qué etapa está la mascota |
+| **Tablero** | Cinco columnas; cada tarjeta tiene un solo botón con el siguiente paso |
+
+### Movimiento
+
+| Qué se mueve | Cuándo | Cómo | Técnica |
+|---|---|---|---|
+| **Entrada** | Al abrir | 3,85 s: huellas de lodo y «¿Otra vez en el lodo?», que se limpian con espuma; se puede saltar | CSS · `js/app.js` |
+| **Baño de Tobi** | Al frotar | El lodo sale por donde pasa el cursor o el dedo, con espuma; al limpiarse más de la mitad, se sacude y queda feliz | WebGL · `js/mascota-animada.js` |
+| **Baño automático** | A los 9 s, si nadie lo toca | Se limpia solo; un botón lo ensucia otra vez | WebGL |
+| **Tobi** | Siempre | Mueve cola y orejas, parpadea, saca la lengua y sigue el cursor | WebGL sobre una sola foto |
+| **Burbujas y formas** | Siempre | Burbujas que revientan al tocarlas; formas en ciclos de 11, 13 y 17 s | CSS + JS |
+| **Cambio de sección** | Al navegar | Sube 12 px y aparece en 0,55 s | CSS |
+
+- **Curva:** `cubic-bezier(.22, 1, .36, 1)`: arranca rápido y frena suave.
+- **Movimiento reducido:** sin entrada; Tobi queda en su foto y el botón lo limpia sin animación.
+- **Rendimiento:** la animación de la portada se detiene cuando sale de la pantalla.
+
+### Agente de WhatsApp
+
+| | |
+|---|---|
+| ![Lomito en celular](docs/pantallas/celular-portada.jpg) | ![Agente de WhatsApp de Lomito en celular](docs/pantallas/celular-whatsapp.jpg) |
+
+- **Posición:** abajo a la derecha. No oscurece ni tapa la página; el mismo botón abre y cierra.
+- **Botón:** círculo de 54 px, verde `#25D366`.
+- **Ventana:** 304 × 448 px como máximo, radio de 18 px; en celular, 276 px de ancho.
+- **Verde de WhatsApp** `#008069` en la cabecera y en los mensajes de la persona, con texto blanco.
+- **Colores de la marca** en el resto: fondo `#FFFFFF`, texto `#22313F`, mensajes del agente `#EAF1F5` y avisos urgentes `#B4532A`.
+- **Contenido:** menú con opciones y chat con respuestas por palabras clave.
+
+### Celular y accesibilidad
+
+- Se usa completo en celular: las columnas se apilan y los botones conservan su tamaño.
+- Todo se maneja con teclado, con foco visible.
+- Ningún estado depende solo del color: lleva texto o glifo.
+- Las animaciones decorativas no se anuncian a los lectores de pantalla.
+
+### Cómo pasa el diseño al sistema
+
+Estos son los valores del prototipo con los nombres que usa shadcn/ui. Van en `src/app/globals.css`:
+
+```css
+:root {
+  --background: #F7F6F2;
+  --foreground: #22313F;
+  --card: #FFFFFF;
+  --card-foreground: #22313F;
+  --popover: #FFFFFF;
+  --popover-foreground: #22313F;
+  --primary: #22313F;
+  --primary-foreground: #FFFFFF;
+  --secondary: #DEDAF0;
+  --secondary-foreground: #22313F;
+  --muted: #E8E6E1;
+  --muted-foreground: #54626F;
+  --accent: #DEDAF0;
+  --accent-foreground: #22313F;
+  --border: rgba(34, 49, 63, 0.15);
+  --input: #76858F;
+  --ring: #22313F;
+  --radius: 26px;
+
+  /* propios de la marca */
+  --marca-crema: #F4F2EC;
+  --marca-tinta-2: #34485B;
+  --marca-celeste: #A9D3E6;
+  --marca-durazno: #F3B68F;
+  --marca-durazno-claro: #FAD4B8;
+  --marca-azul-cursor: #2C6E8F;
+}
+```
+
+- Cada componente usa estas variables; ningún color se escribe suelto. Así, cambiar un tono es cambiar una línea.
+- Las animaciones en Canvas o WebGL se reutilizan como componentes de cliente que cargan después del texto. No hace falta otra librería.
+- El panel no lleva animaciones de portada: ahí importa trabajar rápido.
+
+### Qué se mantiene y qué puede cambiar
+
+**Se mantiene**
+- Paleta unisex, sin rosa.
+- Frotar a Tobi para bañarlo: es la firma de este diseño.
+- **El antes y el después siempre son del mismo perro.**
+- Composición invertida respecto a Trufa, para que no parezcan la misma página.
+
+**Puede cambiar**
+- Fotos, textos, precios y datos de ejemplo: hoy son ficticios.
+- Nombre, logotipo y color de acento, cuando exista una marca real.
+- Orden de las secciones y cantidad de módulos visibles, según lo que contrate el cliente.
+- La posición de los bloques en Inicio, si las pruebas con usuarios lo piden.
+
+**Por ajustar**
+- En tableta horizontal, los botones de la portada quedan muy cerca de las orejas de Tobi. Conviene bajarlo o pasar los botones a otra línea.
+
+### Registro de cambios de diseño
+
+Cada cambio se anota aquí, con su captura actualizada en `docs/pantallas/`.
+
+| Fecha | Cambio | Motivo |
+|---|---|---|
+| 2026-12-24 | Se documenta el diseño del prototipo | Punto de partida |
 
 ## Arquitectura
 
@@ -128,7 +317,7 @@ sequenceDiagram
 | Necesidad | Herramienta | Por qué |
 |---|---|---|
 | Sitio y panel | Next.js + TypeScript | Un solo lenguaje, buen SEO y vista previa al compartir por WhatsApp |
-| Estilos | Tailwind CSS + shadcn/ui | Los colores del prototipo pasan a variables del tema |
+| Estilos | Tailwind CSS + shadcn/ui | Los valores del [diseño](#cómo-pasa-el-diseño-al-sistema) pasan a variables del tema |
 | Datos en el panel | supabase-js + TanStack Query | Caché, reintentos y estados de carga |
 | Formularios | React Hook Form + Zod | La misma validación en el navegador y en el servidor |
 | Base de datos | PostgreSQL en Supabase | Permisos por fila y restricciones que impiden cruces |
@@ -272,7 +461,7 @@ Hoy la raíz contiene el prototipo. En la S0 se mueve a `docs/prototipo/` y qued
 | S6 · WhatsApp y recordatorios | Agente, vacunas y emergencias | Una emergencia llega a una persona |
 | S7 · Cierre | Pruebas completas, OWASP ZAP, accesibilidad, respaldo y manuales | Restaurar un respaldo funciona |
 
-Las fechas se definen cuando un cliente confirme. Hasta entonces solo se usan datos ficticios.
+**Este plan no ha empezado.** Se activa cuando Anthony lo decida o un cliente confirme; antes se revisa el diseño y las preguntas de [Decisiones](docs/DECISIONES.md). Hasta entonces solo se usan datos ficticios.
 
 **Fuera de la versión 1:** facturación electrónica, pagos en línea y aplicación móvil nativa.
 
