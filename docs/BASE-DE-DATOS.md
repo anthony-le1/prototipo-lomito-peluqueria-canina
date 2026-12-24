@@ -1,0 +1,153 @@
+# Base de datos de Lomito
+
+Diseño propuesto para PostgreSQL en Supabase. Todavía no hay migraciones. Vuelve al [README](../README.md).
+
+## Convenciones
+
+- Llave primaria `uuid default gen_random_uuid()`.
+- `negocio_id uuid not null` en toda tabla de negocio. En las tablas de abajo no se repite.
+- Dinero en `numeric(10,2)`; momentos en `timestamptz`; días en `date`. Zona horaria del negocio: `America/Guayaquil`.
+- Nombres en español y `snake_case`.
+- Los catálogos usan `activo`; los movimientos usan `anulado`, `motivo_anulacion`, `anulado_por` y `anulado_en`.
+- El precio se copia al registrar la operación, para que un cambio de tarifa no altere el historial.
+
+## Tablas comunes
+
+| Tabla | Contenido |
+|---|---|
+| **negocios** | nombre, slug, logo_url, colores, direccion, whatsapp, correo, razon_social, ruc, zona_horaria, activo |
+| **modulos / negocio_modulos** | Módulos contratados por cada negocio |
+| **perfiles** | id (= auth.users.id), negocio_id, nombre, rol, activo |
+| **horario_atencion / excepciones_horario** | Horario semanal, feriados y cierres |
+| **contactos** | nombre, celular, interes, mensaje, consentimiento_id, estado |
+| **consentimientos** | titular, finalidad, version_politica, aceptado_en, retirado_en |
+| **auditoria** | usuario_id, accion, tabla, registro_id, detalle jsonb, creado_en — **solo insert, desde funciones** |
+| **intentos_login / limites_peticiones** | Bloqueo de acceso y límites de uso |
+| **avisos** | tipo, canal, destinatario, datos, clave_unica, estado, intentos, enviado_en |
+| **conversaciones / mensajes** | Historial del agente y estado `bot` o `humano` |
+
+## Tablas propias
+
+| Tabla | Campos principales |
+|---|---|
+| **duenos** | nombre, celular, correo, consentimiento_id |
+| **mascotas** | dueno_id, nombre, especie, raza, tamano (`pequeno` / `mediano` / `grande`), nacimiento, alergias, notas_manejo, foto_url, activo |
+| **profesionales** | perfil_id, nombre, tipo (`peluquero` / `veterinario`), activo |
+| **servicios** | nombre, tipo, precio_base, duracion_min, visible_en_web |
+| **servicio_tamanos** | servicio_id, tamano, recargo, minutos_extra |
+| **extras** | nombre, precio, minutos |
+| **citas** | mascota_id, profesional_id, servicio_id, periodo tstzrange, total, estado (`pendiente` / `confirmada` / `cancelada` / `no_asistio` / `atendida`) |
+| **cita_extras** | cita_id, extra_id, precio |
+| **visitas** | cita_id, etapa (`recibida` / `bano` / `secado` / `corte` / `lista` / `entregada`), entregada_a |
+| **visita_eventos** | visita_id, etapa, creado_por, creado_en — **solo insert** |
+| **visita_fotos** | visita_id, momento (`antes` / `despues`), url, permiso_publicar |
+| **vacunas** | mascota_id, nombre, aplicada_en, proxima_en, lote, veterinario_id |
+| **pesos** | mascota_id, kg, registrado_en |
+| **consultas** | cita_id, motivo, hallazgos, tratamiento, veterinario_id |
+| **enlaces_carnet** | mascota_id, token_hash, vence_en, revocado |
+
+## Relaciones
+
+```mermaid
+erDiagram
+  negocios ||--o{ duenos : atiende
+  duenos ||--|{ mascotas : tiene
+  mascotas ||--o{ citas : agenda
+  profesionales ||--o{ citas : atiende
+  servicios ||--o{ citas : define
+  servicios ||--|{ servicio_tamanos : ajusta
+  citas ||--o{ cita_extras : suma
+  extras ||--o{ cita_extras : incluye
+  citas ||--o| visitas : inicia
+  visitas ||--o{ visita_eventos : registra
+  visitas ||--o{ visita_fotos : muestra
+  mascotas ||--o{ vacunas : recibe
+  mascotas ||--o{ pesos : controla
+  citas ||--o| consultas : documenta
+  mascotas ||--o{ enlaces_carnet : comparte
+```
+
+## La regla principal, en la base
+
+> Un peluquero o veterinario no atiende dos mascotas a la vez, y la duración depende del tamaño y del servicio.
+
+Las restricciones de abajo necesitan la extensión `btree_gist`:
+
+```sql
+create extension if not exists btree_gist;
+
+create table citas (
+  id uuid primary key default gen_random_uuid(),
+  negocio_id uuid not null references negocios(id),
+  mascota_id uuid not null,
+  profesional_id uuid not null,
+  periodo tstzrange not null check (not isempty(periodo)),
+  estado text not null default 'pendiente'
+    check (estado in ('pendiente','confirmada','cancelada','no_asistio','atendida')),
+  constraint profesional_sin_cruce exclude using gist
+    (profesional_id with =, periodo with &&) where (estado <> 'cancelada'),
+  constraint mascota_sin_cruce exclude using gist
+    (mascota_id with =, periodo with &&) where (estado <> 'cancelada')
+);
+```
+
+El periodo se calcula en el servidor sumando servicio, tamaño y extras. Dos reservas a la vez por el mismo turno: solo entra una.
+
+## Funciones
+
+El dinero, el stock y los cupos solo cambian mediante funciones. Cada una valida el rol, aplica la regla y escribe en `auditoria`.
+
+| Función | Qué hace |
+|---|---|
+| `turnos_disponibles(servicio, tamano, extras, fecha)` | Espacios donde cabe la duración completa |
+| `reservar_turno(datos)` | Calcula precio y duración, y registra la cita |
+| `avanzar_visita(visita, etapa)` | Mueve el tablero; al llegar a `lista` encola el aviso |
+| `registrar_vacuna(mascota, datos)` | Guarda la dosis y programa la siguiente |
+| `ver_carnet(token)` | Única lectura pública: devuelve solo el carnet |
+
+## Permisos (RLS)
+
+RLS va activado en todas las tablas desde su creación. Ejemplo del patrón:
+
+```sql
+create function mi_negocio() returns uuid
+language sql stable security definer set search_path = '' as $$
+  select negocio_id from public.perfiles
+  where id = (select auth.uid()) and activo
+$$;
+
+create function mi_rol() returns text
+language sql stable security definer set search_path = '' as $$
+  select rol from public.perfiles
+  where id = (select auth.uid()) and activo
+$$;
+
+alter table citas enable row level security;
+
+create policy citas_lectura on citas for select
+  using (negocio_id = (select mi_negocio())
+         and (select mi_rol()) in ('recepcion','peluquero','veterinario','gerencia'));
+
+-- Sin políticas de insert, update ni delete: solo cambian mediante funciones
+```
+
+Como en GymOS, para los roles con dos pasos estas funciones deben devolver `null` si la sesión no completó el segundo factor (`aal2`).
+
+- Las vistas públicas `web_*` exponen solo columnas elegidas, sin costos ni datos personales.
+- El usuario `anon` no lee ninguna tabla directamente.
+- Toda función `security definer` fija su `search_path` y revoca `execute` a `public`.
+
+## Tareas programadas
+
+| Cuándo | Qué hace |
+|---|---|
+| Cada minuto | `enviar-avisos` toma los avisos pendientes; `clave_unica` evita duplicados |
+| Cada día, 03:00 | Respaldo cifrado con `pg_dump` fuera de Supabase |
+| Cada día, 04:00 | Limpieza: vencimientos, direcciones IP y datos que ya cumplieron su plazo |
+
+## Pruebas mínimas
+
+- Dos operaciones simultáneas no rompen la regla principal.
+- Un usuario de otro negocio no lee ni modifica nada.
+- Cada rol accede solo a lo que indica la tabla de roles del README.
+- Una función pública con token vencido o usado no devuelve datos.
