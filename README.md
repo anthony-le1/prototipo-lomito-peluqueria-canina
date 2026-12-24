@@ -208,9 +208,6 @@ Estos son los valores del prototipo con los nombres que usa shadcn/ui. Van en `s
 - Orden de las secciones y cantidad de módulos visibles, según lo que contrate el cliente.
 - La posición de los bloques en Inicio, si las pruebas con usuarios lo piden.
 
-**Por ajustar**
-- En tableta horizontal, los botones de la portada quedan muy cerca de las orejas de Tobi. Conviene bajarlo o pasar los botones a otra línea.
-
 ### Registro de cambios de diseño
 
 Cada cambio se anota aquí, con su captura actualizada en `docs/pantallas/`.
@@ -218,6 +215,7 @@ Cada cambio se anota aquí, con su captura actualizada en `docs/pantallas/`.
 | Fecha | Cambio | Motivo |
 |---|---|---|
 | 2026-12-24 | Se documenta el diseño del prototipo | Punto de partida |
+| 2026-12-24 | Portada en tableta: [dos columnas en horizontal](docs/pantallas/tableta.jpg) y Tobi más abajo en vertical | En tableta, los botones de la portada quedaban sobre el perro |
 
 ## Arquitectura
 
