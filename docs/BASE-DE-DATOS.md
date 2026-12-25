@@ -105,6 +105,11 @@ El dinero, el stock y los cupos solo cambian mediante funciones. Cada una valida
 | `avanzar_visita(visita, etapa)` | Mueve el tablero; al llegar a `lista` encola el aviso |
 | `registrar_vacuna(mascota, datos)` | Guarda la dosis y programa la siguiente |
 | `ver_carnet(token)` | Única lectura pública: devuelve solo el carnet |
+| `mi_perfil()` | Nombre, rol y estado de la sesión, aunque gerencia no haya completado el segundo paso (S1) |
+| `crear_perfil_invitado(usuario, nombre, rol)` | Gerencia con dos pasos; solo cuentas invitadas hace menos de 10 minutos (S1) |
+| `cambiar_rol_usuario` · `cambiar_estado_usuario` | Gerencia; no sobre sí misma ni sobre otro negocio (S1) |
+| `registrar_evento_sesion(accion)` | `login`, `logout` o `mfa_verificado` en la auditoría (S1) |
+| `acceso_bloqueado` · `registrar_intento_acceso` | Bloqueo de 15 minutos tras 3 fallos; solo las usa el servidor (S1) |
 
 ## Permisos (RLS)
 

@@ -1,0 +1,51 @@
+import Link from "next/link";
+import { salir } from "@/app/acceso/acciones";
+import { botonSecundario } from "@/lib/estilos";
+import { requerirSesion } from "@/lib/sesion";
+
+const ETIQUETA_ROL = {
+  recepcion: "Recepción",
+  peluquero: "Peluquero",
+  veterinario: "Veterinario",
+  gerencia: "Gerencia",
+} as const;
+
+export default async function PanelLayout({ children }: LayoutProps<"/panel">) {
+  const { nombre, rol } = await requerirSesion();
+
+  return (
+    <div className="mx-auto max-w-[1440px] px-5 pb-10">
+      <header className="flex flex-wrap items-center gap-x-6 gap-y-2 py-4">
+        <Link href="/panel" className="font-heading text-2xl font-black">
+          Lomito
+        </Link>
+        <nav aria-label="Panel" className="flex gap-1 text-sm font-medium">
+          <Link href="/panel" className="rounded-full px-4 py-2 hover:bg-secondary">
+            Resumen
+          </Link>
+          {rol === "gerencia" && (
+            <>
+              <Link href="/panel/usuarios" className="rounded-full px-4 py-2 hover:bg-secondary">
+                Usuarios
+              </Link>
+              <Link href="/panel/auditoria" className="rounded-full px-4 py-2 hover:bg-secondary">
+                Auditoría
+              </Link>
+            </>
+          )}
+        </nav>
+        <div className="ml-auto flex items-center gap-3 text-sm">
+          <span>
+            {nombre} · <span className="text-muted-foreground">{ETIQUETA_ROL[rol]}</span>
+          </span>
+          <form action={salir}>
+            <button type="submit" className={botonSecundario}>
+              Salir
+            </button>
+          </form>
+        </div>
+      </header>
+      {children}
+    </div>
+  );
+}

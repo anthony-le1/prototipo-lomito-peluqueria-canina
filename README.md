@@ -2,7 +2,7 @@
 
 Tema unisex del sistema para veterinarias con peluquería: **sitio público con reservas**, **tablero del día**, **carnet digital de la mascota** y **agente de WhatsApp**.
 
-**Estado:** prototipo visual terminado · **S0 · Cimientos terminada** · alcance: nivel 3, sistema con panel · **Actualizado:** 2026-12-24
+**Estado:** prototipo visual terminado · **S0 y S1 terminadas** · alcance: nivel 3, sistema con panel · **Actualizado:** 2026-12-24
 
 > **Lomito es un tema, no otro sistema.** Esta arquitectura es la misma de [Trufa](https://github.com/anthony-le1/prototipo-trufa-veterinaria). El código se construye **en este repositorio** (decisión D-15); cómo se comparte con Trufa está por definir.
 
@@ -460,7 +460,7 @@ El prototipo está en `docs/prototipo/` y queda como guía visual, igual que en 
 | Fase | Entrega | Se da por terminada cuando |
 |---|---|---|
 | S0 · Cimientos · **terminada** | Next.js, Supabase local, migración base, CI y cabeceras de seguridad | El proyecto compila y las políticas RLS pasan sus pruebas |
-| S1 · Acceso | Login, dos pasos, roles, invitación de usuarios y auditoría | Un rol sin permiso no entra ni por la API |
+| S1 · Acceso · **terminada** | Login, dos pasos, roles, invitación de usuarios y auditoría | Un rol sin permiso no entra ni por la API |
 | S2 · Sitio y servicios | Servicios, precios por tamaño y horario | El precio de la web sale del panel |
 | S3 · Agenda y mascotas | Duración calculada, reserva en línea | Dos reservas del mismo turno: solo entra una |
 | S4 · Tablero del día | Etapas en vivo y aviso de lista | El aviso se envía una sola vez |
@@ -468,7 +468,7 @@ El prototipo está en `docs/prototipo/` y queda como guía visual, igual que en 
 | S6 · WhatsApp y recordatorios | Agente, vacunas y emergencias | Una emergencia llega a una persona |
 | S7 · Cierre | Pruebas completas, OWASP ZAP, accesibilidad, respaldo y manuales | Restaurar un respaldo funciona |
 
-**La S0 terminó el 2026-12-24; la S1 es la siguiente.** Antes de la S2 conviene responder las preguntas de [Decisiones](docs/DECISIONES.md). Hasta que haya contrato, solo se usan datos ficticios.
+**La S0 y la S1 terminaron el 2026-12-24; la S2 es la siguiente.** Falta en el acceso la recuperación de contraseña por correo. Antes de la S2 conviene responder las preguntas de [Decisiones](docs/DECISIONES.md). Hasta que haya contrato, solo se usan datos ficticios.
 
 **Fuera de la versión 1:** facturación electrónica, pagos en línea y aplicación móvil nativa.
 
@@ -487,7 +487,12 @@ npm run dev                  # http://localhost:3000
 |---|---|
 | `npm run check` | Lint, formato, tipos, pruebas y build, lo mismo que la integración continua |
 | `npm run test:db` | Pruebas de permisos y reglas en PostgreSQL (pgTAP) |
+| `npm run test:acceso` | Recorre login, segundo paso, invitación por correo y auditoría contra la base local |
 | `npx supabase db reset` | Recrea la base local con las migraciones y el seed ficticio |
+
+### Usuarios de prueba (solo local)
+
+Tras `npx supabase db reset` existen `gerencia@lomito.test`, `recepcion@lomito.test` y `peluquero@lomito.test`, todos con la contraseña `Lomito-Demo-2026`. Gerencia configura su aplicación de códigos en el primer ingreso. Los correos de invitación llegan a Mailpit, en `http://127.0.0.1:54324`. Si invitas a alguien, el enlace del correo apunta a `http://localhost:3000`.
 
 ## Ver el prototipo
 
