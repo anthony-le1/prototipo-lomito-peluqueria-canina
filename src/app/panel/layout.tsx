@@ -26,6 +26,14 @@ export default async function PanelLayout({ children }: LayoutProps<"/panel">) {
           <Link href="/panel/tablero" className="rounded-full px-4 py-2 hover:bg-secondary">
             Tablero
           </Link>
+          {(rol === "recepcion" || rol === "gerencia") && (
+            <Link
+              href="/panel/conversaciones"
+              className="rounded-full px-4 py-2 hover:bg-secondary"
+            >
+              Conversaciones
+            </Link>
+          )}
           <Link href="/panel/agenda" className="rounded-full px-4 py-2 hover:bg-secondary">
             Agenda
           </Link>

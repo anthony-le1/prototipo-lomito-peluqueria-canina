@@ -80,3 +80,8 @@ from (values
   (null::uuid, 'Dra. Rocío', 'veterinario')
 ) as v(perfil, nombre, tipo)
 where not exists (select 1 from public.profesionales where negocio_id = '11111111-1111-1111-1111-111111111111');
+
+-- Número de WhatsApp de demostración (ficticio) asociado al negocio demo.
+insert into public.whatsapp_numeros (phone_number_id, negocio_id)
+values ('demo-numero-0001', '11111111-1111-1111-1111-111111111111')
+on conflict do nothing;

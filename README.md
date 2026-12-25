@@ -2,7 +2,7 @@
 
 Tema unisex del sistema para veterinarias con peluquería: **sitio público con reservas**, **tablero del día**, **carnet digital de la mascota** y **agente de WhatsApp**.
 
-**Estado:** prototipo visual terminado · **S0 a S5 terminadas** · alcance: nivel 3, sistema con panel · **Actualizado:** 2026-12-24
+**Estado:** prototipo visual terminado · **S0 a S6 terminadas** · alcance: nivel 3, sistema con panel · **Actualizado:** 2026-12-24
 
 > **Lomito es un tema, no otro sistema.** Esta arquitectura es la misma de [Trufa](https://github.com/anthony-le1/prototipo-trufa-veterinaria). El código se construye **en este repositorio** (decisión D-15); cómo se comparte con Trufa está por definir.
 
@@ -465,10 +465,10 @@ El prototipo está en `docs/prototipo/` y queda como guía visual, igual que en 
 | S3 · Agenda y mascotas · **terminada** | Duración calculada, reserva en línea | Dos reservas del mismo turno: solo entra una |
 | S4 · Tablero del día · **terminada** | Etapas en vivo y aviso de lista | El aviso se envía una sola vez |
 | S5 · Carnet y vacunas · **terminada** | Enlace seguro, peso y visitas | Un enlace revocado deja de abrir |
-| S6 · WhatsApp y recordatorios | Agente, vacunas y emergencias | Una emergencia llega a una persona |
+| S6 · WhatsApp y recordatorios · **terminada** | Agente, vacunas y emergencias | Una emergencia llega a una persona |
 | S7 · Cierre | Pruebas completas, OWASP ZAP, accesibilidad, respaldo y manuales | Restaurar un respaldo funciona |
 
-**La S0 a la S5 terminaron el 2026-12-24; la S6 es la siguiente.** Falta en el acceso la recuperación de contraseña por correo. Antes de la S2 conviene responder las preguntas de [Decisiones](docs/DECISIONES.md). Hasta que haya contrato, solo se usan datos ficticios.
+**La S0 a la S6 terminaron el 2026-12-24; la S7 es la siguiente.** Falta en el acceso la recuperación de contraseña por correo. Antes de la S2 conviene responder las preguntas de [Decisiones](docs/DECISIONES.md). Hasta que haya contrato, solo se usan datos ficticios.
 
 **Fuera de la versión 1:** facturación electrónica, pagos en línea y aplicación móvil nativa.
 

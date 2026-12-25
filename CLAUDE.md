@@ -4,7 +4,7 @@ Instrucciones para cualquier IA o persona que trabaje en este repositorio. Léel
 
 ## Estado
 
-El prototipo visual (con datos ficticios) está en `docs/prototipo/`. **La construcción empezó el 2026-12-24** con el nivel 3, sistema con panel (D-15 y D-16 en `docs/DECISIONES.md`); la S0 a la S5 están terminadas y sigue la S6. Un cliente concreto puede contratar solo la web o la web con agente (ver `docs/CUMPLIMIENTO.md`): no asumas el nivel de un cliente. No cargues datos reales de personas en este repositorio.
+El prototipo visual (con datos ficticios) está en `docs/prototipo/`. **La construcción empezó el 2026-12-24** con el nivel 3, sistema con panel (D-15 y D-16 en `docs/DECISIONES.md`); la S0 a la S6 están terminadas y sigue la S7. Un cliente concreto puede contratar solo la web o la web con agente (ver `docs/CUMPLIMIENTO.md`): no asumas el nivel de un cliente. No cargues datos reales de personas en este repositorio.
 
 El código usa Next.js 16, que cambia APIs respecto de versiones anteriores: lee `AGENTS.md` y la guía en `node_modules/next/dist/docs/` antes de escribir código de Next.js.
 

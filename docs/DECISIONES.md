@@ -45,6 +45,10 @@ Las respuestas pueden cambiar tablas o fases, así que conviene tenerlas antes d
 
 **Propuesta.** El dueño abre el carnet con un enlace sin cuenta. El token (24 bytes aleatorios) se muestra una sola vez al crearlo; la base guarda su hash, una fecha de vencimiento (1 a 90 días, 30 por defecto) y puede revocarse. La página no se indexa ni envía Referer, limita 20 intentos por minuto y por IP, y no muestra nombre ni celular del dueño. Las alergias de la mascota sí aparecen: confirmar con la peluquería.
 
+### D-22 · El agente de WhatsApp es un menú de reglas y no da consejos médicos
+
+**Propuesta.** El agente de la S6 no usa IA (sigue apagada, regla 7): reconoce palabras clave y contesta con precios, horario y estado de la visita sacados de la base. Una emergencia, un reclamo, un pedido de persona o algo que no entiende pasa la conversación a una persona y el asistente deja de responder hasta que recepción la devuelva. **Cambia el prototipo:** sus respuestas de emergencia daban indicaciones médicas (no provocar el vómito, presionar la herida); el sistema real no las da. El webhook exige la firma HMAC de Meta; sin `WHATSAPP_TOKEN` las respuestas quedan «por enviar» y recepción puede contestar desde WhatsApp.
+
 ## Pendientes generales
 
 - [ ] Confirmar o reemplazar las fotos del prototipo sin licencia comprobada.

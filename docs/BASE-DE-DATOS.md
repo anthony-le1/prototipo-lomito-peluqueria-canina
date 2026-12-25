@@ -115,6 +115,8 @@ El dinero, el stock y los cupos solo cambian mediante funciones. Cada una valida
 | `iniciar_visita` · `avanzar_visita` · `marcar_aviso_enviado` · `avisos_pendientes` | Tablero (S4). La visita solo avanza un paso; peluqueros y veterinarios mueven solo lo suyo y no entregan; el aviso «lista» sale una vez y solo con consentimiento vigente. `visita_eventos` no se edita |
 | `registrar_vacuna` · `registrar_peso` · `crear_enlace_carnet` · `revocar_enlace_carnet` | Carnet (S5). Vacunas: veterinario y gerencia. El token del enlace se devuelve una vez y solo se guarda su hash SHA-256 |
 | `ver_carnet` | Solo servidor; devuelve la mascota, vacunas y pesos, nunca datos del dueño. Un enlace inexistente, vencido o revocado responde igual: nada |
+| `registrar_mensaje_entrante` · `registrar_respuesta` · `marcar_mensaje_enviado` · `estado_visita_contacto` | Solo servidor (webhook de WhatsApp, S6). El negocio sale del número que recibió el mensaje; `wa_message_id` único evita duplicados |
+| `devolver_a_asistente` · `vacunas_por_recordar` · `marcar_recordatorio_enviado` | Recepción y gerencia (S6). El recordatorio de refuerzo sale una vez y solo con consentimiento de avisos vigente |
 | `limitar_peticion` | Solo servidor; límite de peticiones por huella de IP (S3) |
 | `registrar_evento_sesion(accion)` | `login`, `logout` o `mfa_verificado` en la auditoría (S1) |
 | `acceso_bloqueado` · `registrar_intento_acceso` | Bloqueo de 15 minutos tras 3 fallos; solo las usa el servidor (S1) |
