@@ -8,9 +8,10 @@ Segunda propuesta para peluquería canina, en celeste, durazno, lila, gris y cre
 
 ## Cómo abrirlo
 
-No necesita instalación ni compilación. Desde la carpeta del proyecto:
+No necesita instalación ni compilación. Desde la carpeta `docs/prototipo`:
 
 ```bash
+cd docs/prototipo
 python -m http.server 8000
 ```
 
@@ -29,18 +30,18 @@ Luego abre `http://localhost:8000`. También funciona con la extensión Live Ser
 HTML, CSS y JavaScript sin framework. Las tipografías se cargan desde Google Fonts.
 
 ```text
-index.html                 Estructura de la página
-css/estilos.css            Estilos
-js/agente-whatsapp.js      Menú y conversación de demostración del agente de WhatsApp
-js/app.js                  Lógica del sitio y del panel, con los datos de ejemplo
-js/mascota-animada.js      Animación de la mascota a partir de una sola foto (WebGL)
-img/                       Fotos
-docs/                      Arquitectura y capturas
+docs/prototipo/index.html            Estructura de la página
+docs/prototipo/css/estilos.css       Estilos
+docs/prototipo/js/agente-whatsapp.js Menú y conversación de demostración del agente de WhatsApp
+docs/prototipo/js/app.js             Lógica del sitio y del panel, con los datos de ejemplo
+docs/prototipo/js/mascota-animada.js Animación de la mascota a partir de una sola foto (WebGL)
+docs/prototipo/img/                  Fotos
+docs/pantallas/                      Capturas
 ```
 
 ### Conectar el número de WhatsApp
 
-Al final de `js/agente-whatsapp.js` está la configuración del negocio. Agrega `tel` con el código del país y sin el signo `+`:
+Al final de `docs/prototipo/js/agente-whatsapp.js` está la configuración del negocio. Agrega `tel` con el código del país y sin el signo `+`:
 
 ```js
 window.WA = agenteWA({ marca: 'Lomito', tel: '593XXXXXXXXX', /* … */ });

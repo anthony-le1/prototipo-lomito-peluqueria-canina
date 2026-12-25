@@ -1,6 +1,6 @@
 # Base de datos de Lomito
 
-Diseño propuesto para PostgreSQL en Supabase. Todavía no hay migraciones. Vuelve al [README](../README.md).
+Diseño para PostgreSQL en Supabase. La migración `supabase/migrations/20261224000000_base.sql` (S0) crea `negocios`, `perfiles`, `auditoria`, `consentimientos`, `intentos_login`, `limites_peticiones`, `whatsapp_numeros` e `ia_configuracion`, con su RLS y sus pruebas en `supabase/tests/database/`. Las demás tablas llegan con la fase que las usa. Vuelve al [README](../README.md).
 
 ## Convenciones
 

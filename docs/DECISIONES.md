@@ -1,23 +1,27 @@
 # Decisiones de Lomito
 
-Son **propuestas** hasta que Anthony las confirme. Al aprobar una, cambia su estado a «Aprobada» y anota la fecha. Vuelve al [README](../README.md).
+Anthony aprobó D-01 a D-14 el 2026-12-24. Una decisión nueva entra como «Propuesta» hasta que la confirme; entonces pasa a «Aprobada» con su fecha. Vuelve al [README](../README.md).
 
 | # | Decisión | Motivo | Estado |
 |---|---|---|---|
-| D-01 | Next.js + TypeScript para el sitio y el panel | Es el stack de GymOS: SEO, vista previa al compartir y un solo lenguaje | Propuesta |
-| D-02 | Supabase sin backend propio | Autenticación, permisos, archivos y funciones en un mismo servicio | Propuesta |
-| D-03 | `negocio_id` en todas las tablas desde el inicio | Añadirlo después obliga a migrar todo | Propuesta |
-| D-04 | Las reglas críticas viven en PostgreSQL | Una validación solo en pantalla se puede saltar | Propuesta |
-| D-05 | Agente de WhatsApp con menú y palabras clave | Predecible y de bajo costo; la IA se evalúa después | Propuesta |
-| D-06 | Desarrollo en local; nube solo al mostrar o vender | El plan gratuito de Supabase permite 2 proyectos activos | Propuesta |
-| D-07 | Lomito y Trufa comparten un solo código | Son el mismo negocio con otro diseño; mantener dos sistemas duplicaría cada arreglo | Propuesta |
-| D-08 | El sistema se construye en el repositorio de Trufa | Aquí queda el tema visual: colores, fotos, textos y animación de Tobi | Propuesta |
-| D-09 | La IA queda apagada; se activa por escrito y con evaluación de impacto | Lo exige la norma ecuatoriana de IA de 2026 | Propuesta |
-| D-10 | El modelo propone y el servidor ejecuta | Un mensaje malicioso no puede cambiar permisos ni datos | Propuesta |
-| D-11 | Respaldo cifrado de 30 días fuera de Supabase | Las copias de Supabase no incluyen los archivos | Propuesta |
-| D-12 | La gran escala se calcula antes de aceptar datos reales | Puede obligar a tener delegado y auditoría | Propuesta |
-| D-13 | Si hay panel, el negocio es responsable y la empresa de Anthony, encargada | Cada parte sabe qué debe cumplir | Propuesta |
-| D-14 | Vender por niveles: web, web con agente o sistema con panel | No todos los clientes necesitan el panel; el contrato y las obligaciones cambian con cada nivel | Propuesta |
+| D-01 | Next.js + TypeScript para el sitio y el panel | Es el stack de GymOS: SEO, vista previa al compartir y un solo lenguaje | Aprobada · 2026-12-24 |
+| D-02 | Supabase sin backend propio | Autenticación, permisos, archivos y funciones en un mismo servicio | Aprobada · 2026-12-24 |
+| D-03 | `negocio_id` en todas las tablas desde el inicio | Añadirlo después obliga a migrar todo | Aprobada · 2026-12-24 |
+| D-04 | Las reglas críticas viven en PostgreSQL | Una validación solo en pantalla se puede saltar | Aprobada · 2026-12-24 |
+| D-05 | Agente de WhatsApp con menú y palabras clave | Predecible y de bajo costo; la IA se evalúa después | Aprobada · 2026-12-24 |
+| D-06 | Desarrollo en local; nube solo al mostrar o vender | El plan gratuito de Supabase permite 2 proyectos activos | Aprobada · 2026-12-24 |
+| D-07 | Lomito y Trufa comparten un solo código | Son el mismo negocio con otro diseño; mantener dos sistemas duplicaría cada arreglo | Aprobada · 2026-12-24 · falta definir cómo se comparte (ver D-15) |
+| D-08 | ~~El sistema se construye en el repositorio de Trufa~~ | Reemplazada por D-15 | Reemplazada · 2026-12-24 |
+| D-09 | La IA queda apagada; se activa por escrito y con evaluación de impacto | Lo exige la norma ecuatoriana de IA de 2026 | Aprobada · 2026-12-24 |
+| D-10 | El modelo propone y el servidor ejecuta | Un mensaje malicioso no puede cambiar permisos ni datos | Aprobada · 2026-12-24 |
+| D-11 | Respaldo cifrado de 30 días fuera de Supabase | Las copias de Supabase no incluyen los archivos | Aprobada · 2026-12-24 |
+| D-12 | La gran escala se calcula antes de aceptar datos reales | Puede obligar a tener delegado y auditoría | Aprobada · 2026-12-24 |
+| D-13 | Si hay panel, el negocio es responsable y la empresa de Anthony, encargada | Cada parte sabe qué debe cumplir | Aprobada · 2026-12-24 |
+| D-14 | Vender por niveles: web, web con agente o sistema con panel | No todos los clientes necesitan el panel; el contrato y las obligaciones cambian con cada nivel | Aprobada · 2026-12-24 |
+| D-15 | El sistema se construye en este repositorio y el prototipo pasa a `docs/prototipo/` | Anthony lo pidió el 2026-12-24 al empezar la S0. Cómo se comparte código con Trufa queda por definir | Aprobada · 2026-12-24 |
+| D-16 | Se construye el nivel 3 (sistema con panel), empezando por la S0 | Es el alcance que describe el plan S0 a S7; los niveles 1 y 2 se pueden recortar de él | Aprobada · 2026-12-24 |
+| D-17 | El sitio se genera en cada visita (sin caché de páginas) mientras el CSP use nonce | El nonce debe cambiar en cada petición; `cacheComponents` queda apagado. Se puede revisar si el rendimiento lo pide | Propuesta |
+| D-18 | Ninguna tabla es accesible por la API sin un GRANT explícito (`auto_expose_new_tables: false`) | Refuerza que `anon` no lea tablas y que RLS no sea la única barrera | Propuesta |
 
 ## Preguntas para el primer cliente
 

@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+  Diseño de Lomito: valores del README (sección «Cómo pasa el diseño al sistema»).
+  Ningún componente escribe un color suelto: cambiar un tono es cambiar una línea aquí.
+*/
+:root {
+  color-scheme: light;
+
+  --background: #f7f6f2;
+  --foreground: #22313f;
+  --card: #ffffff;
+  --card-foreground: #22313f;
+  --popover: #ffffff;
+  --popover-foreground: #22313f;
+  --primary: #22313f;
+  --primary-foreground: #ffffff;
+  --secondary: #dedaf0;
+  --secondary-foreground: #22313f;
+  --muted: #e8e6e1;
+  --muted-foreground: #54626f;
+  --accent: #dedaf0;
+  --accent-foreground: #22313f;
+  --border: rgba(34, 49, 63, 0.15);
+  --input: #76858f;
+  --ring: #22313f;
+  --radius: 26px;
+
+  /* Estado de error o urgencia: el mismo tono que los avisos urgentes del agente */
+  --destructive: #b4532a;
+
+  /* Propios de la marca */
+  --marca-crema: #f4f2ec;
+  --marca-tinta-2: #34485b;
+  --marca-celeste: #a9d3e6;
+  --marca-durazno: #f3b68f;
+  --marca-durazno-claro: #fad4b8;
+  --marca-azul-cursor: #2c6e8f;
+
+  /* Curva de movimiento: arranca rápido y frena suave */
+  --ease-lomito: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-gabarito), "Trebuchet MS", system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-crema: var(--marca-crema);
+  --color-tinta-2: var(--marca-tinta-2);
+  --color-celeste: var(--marca-celeste);
+  --color-durazno: var(--marca-durazno);
+  --color-durazno-claro: var(--marca-durazno-claro);
+  --color-azul-cursor: var(--marca-azul-cursor);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  h1 {
+    font-weight: 900;
+    letter-spacing: -0.035em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}

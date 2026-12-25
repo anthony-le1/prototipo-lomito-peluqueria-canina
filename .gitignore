@@ -5,3 +5,12 @@ Thumbs.db
 node_modules/
 .env
 *.log
+.next/
+next-env.d.ts
+coverage/
+supabase/.temp/
+supabase/.branches/
+supabase/functions/.env
+.env*
+!.env.example
+*.tsbuildinfo

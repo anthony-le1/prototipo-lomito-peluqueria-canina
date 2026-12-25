@@ -2,9 +2,9 @@
 
 Tema unisex del sistema para veterinarias con peluquería: **sitio público con reservas**, **tablero del día**, **carnet digital de la mascota** y **agente de WhatsApp**.
 
-**Estado:** prototipo visual terminado · la construcción todavía no empieza; esta guía se completa primero · **Actualizado:** 2026-12-24
+**Estado:** prototipo visual terminado · **S0 · Cimientos terminada** · alcance: nivel 3, sistema con panel · **Actualizado:** 2026-12-24
 
-> **Lomito es un tema, no otro sistema.** Esta arquitectura es la misma de [Trufa](https://github.com/anthony-le1/prototipo-trufa-veterinaria), donde se construye el código. Si algo cambia allá, manda la versión de Trufa.
+> **Lomito es un tema, no otro sistema.** Esta arquitectura es la misma de [Trufa](https://github.com/anthony-le1/prototipo-trufa-veterinaria). El código se construye **en este repositorio** (decisión D-15); cómo se comparte con Trufa está por definir.
 
 ![Portada de Lomito](docs/portada.jpg)
 
@@ -37,7 +37,7 @@ Las citas se anotan en papel, el dueño llama para saber si su mascota está lis
 
 1. **La duración es real.** Un baño de perro grande no ocupa lo mismo que uno pequeño.
 2. **El dueño no tiene que llamar.** El tablero le avisa cuando su mascota está lista.
-3. **Un solo sistema, dos diseños.** Lomito y [Trufa](https://github.com/anthony-le1/prototipo-trufa-veterinaria) comparten datos y funciones. El sistema se construye en el repositorio de Trufa y aquí vive el diseño de Lomito.
+3. **Un solo sistema, dos diseños.** Lomito y [Trufa](https://github.com/anthony-le1/prototipo-trufa-veterinaria) comparten datos y funciones. El sistema se construye aquí; falta definir cómo lo reutiliza Trufa.
 4. **Listo para más de un cliente.** Toda tabla de negocio lleva `negocio_id`. Aunque se empiece con una sola peluquería, queda listo para vender el mismo sistema a otra.
 5. **Nada se borra.** Los registros se desactivan o se anulan con motivo. La excepción es el derecho de eliminación de datos personales, que se anonimizan.
 
@@ -453,13 +453,13 @@ supabase/
 docs/                     Esta documentación
 ```
 
-Hoy la raíz contiene el prototipo. En la S0 se mueve a `docs/prototipo/` y queda como guía visual, igual que en GymOS.
+El prototipo está en `docs/prototipo/` y queda como guía visual, igual que en GymOS.
 
 ## Plan de construcción
 
 | Fase | Entrega | Se da por terminada cuando |
 |---|---|---|
-| S0 · Cimientos | Next.js, Supabase local, migración base, CI y cabeceras de seguridad | El proyecto compila y las políticas RLS pasan sus pruebas |
+| S0 · Cimientos · **terminada** | Next.js, Supabase local, migración base, CI y cabeceras de seguridad | El proyecto compila y las políticas RLS pasan sus pruebas |
 | S1 · Acceso | Login, dos pasos, roles, invitación de usuarios y auditoría | Un rol sin permiso no entra ni por la API |
 | S2 · Sitio y servicios | Servicios, precios por tamaño y horario | El precio de la web sale del panel |
 | S3 · Agenda y mascotas | Duración calculada, reserva en línea | Dos reservas del mismo turno: solo entra una |
@@ -468,13 +468,31 @@ Hoy la raíz contiene el prototipo. En la S0 se mueve a `docs/prototipo/` y qued
 | S6 · WhatsApp y recordatorios | Agente, vacunas y emergencias | Una emergencia llega a una persona |
 | S7 · Cierre | Pruebas completas, OWASP ZAP, accesibilidad, respaldo y manuales | Restaurar un respaldo funciona |
 
-**Este plan no ha empezado.** Se activa cuando Anthony lo decida o un cliente confirme; antes se revisa el diseño y las preguntas de [Decisiones](docs/DECISIONES.md). Hasta entonces solo se usan datos ficticios.
+**La S0 terminó el 2026-12-24; la S1 es la siguiente.** Antes de la S2 conviene responder las preguntas de [Decisiones](docs/DECISIONES.md). Hasta que haya contrato, solo se usan datos ficticios.
 
 **Fuera de la versión 1:** facturación electrónica, pagos en línea y aplicación móvil nativa.
+
+## Desarrollo
+
+Requiere Node 24 y Docker en marcha.
+
+```bash
+npm ci
+npx supabase start -x imgproxy,logflare,vector,studio,edge-runtime,supavisor
+cp .env.example .env.local   # completa la clave con `npx supabase status -o env`
+npm run dev                  # http://localhost:3000
+```
+
+| Comando | Qué hace |
+|---|---|
+| `npm run check` | Lint, formato, tipos, pruebas y build, lo mismo que la integración continua |
+| `npm run test:db` | Pruebas de permisos y reglas en PostgreSQL (pgTAP) |
+| `npx supabase db reset` | Recrea la base local con las migraciones y el seed ficticio |
 
 ## Ver el prototipo
 
 ```bash
+cd docs/prototipo
 python -m http.server 8000
 ```
 
