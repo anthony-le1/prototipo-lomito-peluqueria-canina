@@ -4,7 +4,7 @@ Instrucciones para cualquier IA o persona que trabaje en este repositorio. Léel
 
 ## Estado
 
-Prototipo visual con datos ficticios. **La construcción del sistema no empieza hasta que Anthony lo pida.** No cargues datos reales de personas en este repositorio.
+Prototipo visual con datos ficticios. **La construcción del sistema no empieza hasta que Anthony lo pida.** El alcance tampoco está definido: puede ser solo la web, la web con agente o el sistema con panel (ver `docs/CUMPLIMIENTO.md`). No asumas el panel. No cargues datos reales de personas en este repositorio.
 
 ## Qué leer
 

@@ -6,6 +6,8 @@ Vuelve a [Cumplimiento](../CUMPLIMIENTO.md). Los campos `[ ]` se completan con c
 
 **Entre** [razón social del proveedor], RUC [ ], en adelante **el Proveedor**, y [razón social del cliente], RUC [ ], en adelante **el Cliente**.
 
+**Qué partes usar:** nivel 1, solo la Parte 1, cambiando el uso por suscripción por la entrega del sitio; nivel 2, la Parte 1 y, si hay acceso o alojamiento de datos, la Parte 2; nivel 3, completo. Los niveles están en [Cumplimiento](../CUMPLIMIENTO.md).
+
 ## Parte 1. Servicio
 
 **1. Objeto.** El Proveedor permite al Cliente usar Lomito por internet, con los módulos y límites de la propuesta comercial [número y fecha]. El uso es temporal, no exclusivo e intransferible.

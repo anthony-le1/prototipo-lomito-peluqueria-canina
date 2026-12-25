@@ -4,6 +4,30 @@
 
 Vuelve al [README](../README.md). Normativa revisada el 2026-12-24: LOPDP, su reglamento y las resoluciones 2026 de la Superintendencia de Protección de Datos Personales (SPDP).
 
+## Primero: qué contrata el cliente
+
+Todavía no hay cliente ni alcance definido. Las obligaciones dependen de lo que se venda, así que **las secciones siguientes aplican completas solo al nivel 3**.
+
+| Nivel | Qué incluye | ¿Anthony trata datos? | Qué se firma |
+|---|---|---|---|
+| **1. Página web** | Sitio informativo y botón que abre el WhatsApp de la peluquería | No, si no hay formularios que guarden ni analítica | Contrato de desarrollo y entrega (Parte 1 del borrador) |
+| **2. Web y agente** | Lo anterior y un agente que responde mensajes | **Depende de dónde funcione**, ver abajo | Parte 1 y, si los mensajes pasan por cuentas o servidores de Anthony o conserva acceso, también la Parte 2 |
+| **3. Sistema con panel** | Usuarios, reservas, historial y administración | **Sí**, como encargado | Contrato completo y revisión legal a fondo |
+
+### El agente: cuándo Anthony queda fuera de los datos
+
+«Solo conectar» no basta por sí mismo: si el número y el mensaje de una persona pasan por un servidor de Anthony, lo prudente es asumir que hay tratamiento de datos aunque no se guarden (el abogado lo confirma). Para reducirlo al mínimo:
+
+- [ ] La cuenta de Meta, el número, el alojamiento y el dominio están **a nombre de la peluquería**, y los paga la peluquería.
+- [ ] Las conversaciones no se guardan fuera de WhatsApp, y los registros técnicos no llevan teléfonos ni textos.
+- [ ] Las reservas llegan directo al WhatsApp o calendario de la peluquería.
+- [ ] Al entregar, Anthony retira sus accesos y se firma un acta. Si da mantenimiento, el acceso es temporal y queda registrado.
+- [ ] Sin modelo de IA. Si se agrega, aplica [IA](IA.md) completo.
+
+Si se cumple todo, Anthony actúa como desarrollador. Si conserva acceso o aloja el agente, es encargado y necesita al menos la Parte 2. **Opción más simple:** la aplicación WhatsApp Business de la peluquería, con mensaje de bienvenida y respuestas rápidas, sin ningún servidor.
+
+Pasar de nivel obliga a revisar esta tabla **antes** de activar lo nuevo.
+
 ## 1. Quién responde por los datos
 
 | Papel | Quién | Qué implica |
