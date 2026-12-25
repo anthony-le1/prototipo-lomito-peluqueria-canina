@@ -41,6 +41,10 @@ Las respuestas pueden cambiar tablas o fases, así que conviene tenerlas antes d
 
 **Propuesta.** El tablero se refresca solo (consulta cada 15 s con la sesión de la persona, así RLS siempre aplica) en lugar de Realtime; basta para un local pequeño y evita otra pieza. Los avisos «lista» quedan en una cola y recepción los envía con un enlace de WhatsApp y los marca; no hay proveedor de mensajería hasta la S6. Cambiar a Realtime o a envío automático no altera las tablas.
 
+### D-21 · Carnet por enlace secreto con hash, vencimiento y revocación
+
+**Propuesta.** El dueño abre el carnet con un enlace sin cuenta. El token (24 bytes aleatorios) se muestra una sola vez al crearlo; la base guarda su hash, una fecha de vencimiento (1 a 90 días, 30 por defecto) y puede revocarse. La página no se indexa ni envía Referer, limita 20 intentos por minuto y por IP, y no muestra nombre ni celular del dueño. Las alergias de la mascota sí aparecen: confirmar con la peluquería.
+
 ## Pendientes generales
 
 - [ ] Confirmar o reemplazar las fotos del prototipo sin licencia comprobada.

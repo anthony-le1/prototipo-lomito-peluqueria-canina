@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { botonSecundario, tarjeta } from "@/lib/estilos";
 import { requerirSesion } from "@/lib/sesion";
 import { guardarNotas } from "./acciones";
@@ -49,7 +50,14 @@ export default async function Mascotas(props: PageProps<"/panel/mascotas">) {
           return (
             <form key={m.id} action={guardarNotas} className={`${tarjeta} flex flex-col gap-2`}>
               <input type="hidden" name="id" value={m.id} />
-              <h2 className="text-2xl">{m.nombre}</h2>
+              <h2 className="text-2xl">
+                <Link
+                  href={`/panel/mascotas/${m.id}`}
+                  className="underline-offset-2 hover:underline"
+                >
+                  {m.nombre}
+                </Link>
+              </h2>
               <p className="text-sm text-muted-foreground">
                 {m.raza ?? "Sin raza"}
                 {dueno ? ` · ${dueno.nombre} · ${dueno.celular}` : ""}
