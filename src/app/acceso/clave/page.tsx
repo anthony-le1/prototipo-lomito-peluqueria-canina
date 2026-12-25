@@ -11,8 +11,8 @@ export default async function Clave() {
   return (
     <main className="mx-auto flex min-h-svh max-w-md flex-col justify-center gap-6 px-5">
       <div>
-        <h1 className="text-4xl">Crea tu contraseña</h1>
-        <p className="mt-2 text-muted-foreground">Es la última parte de tu invitación.</p>
+        <h1 className="text-4xl">Elige tu contraseña</h1>
+        <p className="mt-2 text-muted-foreground">Es el último paso antes de entrar.</p>
       </div>
       <div className={tarjeta}>
         <FormularioClave />

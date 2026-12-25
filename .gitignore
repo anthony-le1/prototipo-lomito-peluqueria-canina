@@ -14,3 +14,6 @@ supabase/functions/.env
 .env*
 !.env.example
 *.tsbuildinfo
+
+# Respaldos locales: contienen datos de personas
+backups/

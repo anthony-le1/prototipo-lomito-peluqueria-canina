@@ -287,6 +287,10 @@
         "invite": {
           "subject": "Te invitaron a Lomito",
           "content_path": "./supabase/templates/invitacion.html"
+        },
+        "recovery": {
+          "subject": "Recupera tu acceso a Lomito",
+          "content_path": "./supabase/templates/recuperacion.html"
         }
       },
 

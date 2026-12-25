@@ -93,3 +93,33 @@ export async function establecerClave(_: Estado, datos: FormData): Promise<Estad
   if (error) return { error: "No se pudo guardar la contraseña. Prueba con otra." };
   redirect("/panel");
 }
+
+const esquemaRecuperar = z.object({ correo: z.string().trim().email().max(254) });
+
+/** Siempre responde igual, exista o no el correo, para no revelar quién tiene cuenta. */
+export async function pedirRecuperacion(
+  _: { error?: string; listo?: boolean } | undefined,
+  datos: FormData,
+): Promise<{ error?: string; listo?: boolean }> {
+  const parsed = esquemaRecuperar.safeParse({ correo: datos.get("correo") });
+  if (!parsed.success) return { error: "Escribe un correo válido." };
+  const ip = ipDe((await headers()).get("x-forwarded-for")) ?? "sin-ip";
+  const admin = crearClienteAdmin();
+  // 3 pedidos por hora por correo y 10 por hora por IP
+  const [porCorreo, porIp] = await Promise.all([
+    admin.rpc("limitar_peticion", {
+      p_clave_hash: hashAcceso(`recuperar:${parsed.data.correo}`),
+      p_max: 3,
+      p_ventana_seg: 3600,
+    }),
+    admin.rpc("limitar_peticion", {
+      p_clave_hash: hashAcceso(`recuperar-ip:${ip}`),
+      p_max: 10,
+      p_ventana_seg: 3600,
+    }),
+  ]);
+  if (!porCorreo.data || !porIp.data) return { error: "Demasiados pedidos. Inténtalo más tarde." };
+  const supabase = await crearClienteServidor();
+  await supabase.auth.resetPasswordForEmail(parsed.data.correo);
+  return { listo: true };
+}

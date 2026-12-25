@@ -25,6 +25,9 @@ export default async function Acceso(props: PageProps<"/acceso">) {
       <div className={tarjeta}>
         <FormularioEntrar />
       </div>
+      <Link href="/acceso/recuperar" className="text-sm underline underline-offset-4">
+        Olvidé mi contraseña
+      </Link>
       <Link href="/" className="text-sm underline underline-offset-4">
         Volver al sitio
       </Link>

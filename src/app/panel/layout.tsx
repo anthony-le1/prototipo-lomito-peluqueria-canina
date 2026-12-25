@@ -15,6 +15,12 @@ export default async function PanelLayout({ children }: LayoutProps<"/panel">) {
 
   return (
     <div className="mx-auto max-w-[1440px] px-5 pb-10">
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+      >
+        Saltar al contenido
+      </a>
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2 py-4">
         <Link href="/panel" className="font-heading text-2xl font-black">
           Lomito
@@ -68,7 +74,9 @@ export default async function PanelLayout({ children }: LayoutProps<"/panel">) {
           </form>
         </div>
       </header>
-      {children}
+      <div id="contenido" tabIndex={-1} className="outline-none">
+        {children}
+      </div>
     </div>
   );
 }

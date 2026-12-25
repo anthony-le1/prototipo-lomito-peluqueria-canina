@@ -20,6 +20,12 @@ export default async function SitioLayout({ children }: LayoutProps<"/">) {
 
   return (
     <>
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+      >
+        Saltar al contenido
+      </a>
       <header className="relative z-10 mx-auto flex h-[72px] w-[min(1440px,100%-40px)] items-center gap-6">
         <Link
           href="/"
@@ -47,7 +53,9 @@ export default async function SitioLayout({ children }: LayoutProps<"/">) {
           </Link>
         </nav>
       </header>
-      {children}
+      <div id="contenido" tabIndex={-1} className="outline-none">
+        {children}
+      </div>
       <footer className="mx-auto mt-6 grid w-[min(1440px,100%-40px)] gap-6 py-10 text-sm text-muted-foreground md:grid-cols-3">
         <div>
           <b className="text-foreground">{negocio?.nombre ?? "Lomito"}</b>

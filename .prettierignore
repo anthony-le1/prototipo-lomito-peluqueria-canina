@@ -6,3 +6,5 @@ docs/pantallas
 supabase/config.jsonc
 *.md
 *.sql
+
+backups

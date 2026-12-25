@@ -18,6 +18,8 @@
     "test:tablero": "node scripts/probar-tablero.mjs",
     "test:carnet": "node scripts/probar-carnet.mjs",
     "test:whatsapp": "node scripts/probar-whatsapp.mjs",
+    "test:recuperacion": "node scripts/probar-recuperacion.mjs",
+    "respaldo": "node scripts/respaldo.mjs",
     "audit": "npm audit --audit-level=high",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build"
   },
