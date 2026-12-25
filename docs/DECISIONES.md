@@ -37,6 +37,10 @@ Las respuestas pueden cambiar tablas o fases, así que conviene tenerlas antes d
 
 **Propuesta.** El navegador nunca llama a la base para reservar: una Server Action valida, limita por IP (5 reservas cada 10 minutos) y llama a `reservar_turno_web` con la clave de servidor. La base decide el precio, la duración y el profesional. Si dos personas piden el mismo turno, la restricción de exclusión deja entrar solo a una. Falta el control anti-bots (Turnstile), que se agrega al contratar al proveedor.
 
+### D-20 · Tablero con actualización cada 15 segundos y avisos manuales
+
+**Propuesta.** El tablero se refresca solo (consulta cada 15 s con la sesión de la persona, así RLS siempre aplica) en lugar de Realtime; basta para un local pequeño y evita otra pieza. Los avisos «lista» quedan en una cola y recepción los envía con un enlace de WhatsApp y los marca; no hay proveedor de mensajería hasta la S6. Cambiar a Realtime o a envío automático no altera las tablas.
+
 ## Pendientes generales
 
 - [ ] Confirmar o reemplazar las fotos del prototipo sin licencia comprobada.

@@ -3,6 +3,10 @@ begin;
 select plan(23);
 
 -- Aislamiento: la prueba no depende de datos del seed ni de otras pruebas (todo se deshace)
+alter table public.visita_eventos disable trigger visita_eventos_sin_cambios;
+delete from public.avisos;
+delete from public.visita_eventos;
+delete from public.visitas;
 delete from public.cita_extras;
 delete from public.citas;
 delete from public.consentimientos;
