@@ -48,7 +48,7 @@ Base: artículos 34 y 47 de la [LOPDP](https://procuraduria.utpl.edu.ec/sitios/d
 |---|---|---|
 | Nombre, celular, correo opcional del dueño | Sí | Turnos y avisos |
 | Nombre y correo de acceso del personal | Sí | Iniciar sesión y dejar auditoría de quién hizo qué. Mientras la persona trabaje en el negocio; al salir se desactiva y no se borra, por la auditoría |
-| Mascota: raza, peso, vacunas, notas de manejo | Sí | Atención. No es dato personal por sí solo, pero se protege igual porque está ligado al dueño |
+| Mascota: raza, peso, vacunas, alergias, notas de manejo | Sí | Atención. No es dato personal por sí solo, pero se protege igual porque está ligado al dueño |
 | Dirección | Solo si hay servicio a domicilio | No se pide para atender en el local |
 | Fotos de antes y después | Con permiso aparte | Publicarlas no es parte del servicio |
 | Datos de salud del dueño | No | Si los escribe en una nota, se borran |

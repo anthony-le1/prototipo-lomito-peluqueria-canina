@@ -70,3 +70,13 @@ begin
   select n, d, case when d = 0 then null else time '09:00' end, case when d = 0 then null else time '19:00' end
   from generate_series(0, 6) d;
 end $$;
+
+-- Profesionales de ejemplo (ficticios). Ana es el usuario peluquero@lomito.test.
+insert into public.profesionales (negocio_id, perfil_id, nombre, tipo)
+select '11111111-1111-1111-1111-111111111111', v.perfil, v.nombre, v.tipo
+from (values
+  ('22222222-2222-2222-2222-222222222203'::uuid, 'Ana', 'peluquero'),
+  (null::uuid, 'Luis', 'peluquero'),
+  (null::uuid, 'Dra. Rocío', 'veterinario')
+) as v(perfil, nombre, tipo)
+where not exists (select 1 from public.profesionales where negocio_id = '11111111-1111-1111-1111-111111111111');

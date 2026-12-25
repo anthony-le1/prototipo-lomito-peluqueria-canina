@@ -109,6 +109,10 @@ El dinero, el stock y los cupos solo cambian mediante funciones. Cada una valida
 | `crear_perfil_invitado(usuario, nombre, rol)` | Gerencia con dos pasos; solo cuentas invitadas hace menos de 10 minutos (S1) |
 | `cambiar_rol_usuario` · `cambiar_estado_usuario` | Gerencia; no sobre sí misma ni sobre otro negocio (S1) |
 | `guardar_servicio` · `guardar_extra` · `guardar_horario` | Solo gerencia; los cambios de precio quedan en la auditoría con el valor anterior (S2) |
+| `reservar_turno_web` · `turnos_disponibles_web` | Solo el servidor (`service_role`); resuelven el negocio por su slug. Calculan duración y precio en SQL y copian el precio a la cita (S3) |
+| `reservar_turno` · `turnos_disponibles` · `cambiar_estado_cita` | Recepción y gerencia; el negocio sale de la sesión. Los cruces los impide la restricción `profesional_sin_cruce` y `mascota_sin_cruce` (S3) |
+| `guardar_notas_mascota` | Recepción, veterinario y gerencia; alergias, notas de manejo y tamaño (S3) |
+| `limitar_peticion` | Solo servidor; límite de peticiones por huella de IP (S3) |
 | `registrar_evento_sesion(accion)` | `login`, `logout` o `mfa_verificado` en la auditoría (S1) |
 | `acceso_bloqueado` · `registrar_intento_acceso` | Bloqueo de 15 minutos tras 3 fallos; solo las usa el servidor (S1) |
 

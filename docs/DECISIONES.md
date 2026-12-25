@@ -33,6 +33,10 @@ Las respuestas pueden cambiar tablas o fases, así que conviene tenerlas antes d
 - [ ] ¿Atienden gatos u otras especies?
 - [ ] ¿Quién aprueba los textos de emergencia del agente?
 
+### D-19 · Las reservas web pasan por el servidor, no por el navegador
+
+**Propuesta.** El navegador nunca llama a la base para reservar: una Server Action valida, limita por IP (5 reservas cada 10 minutos) y llama a `reservar_turno_web` con la clave de servidor. La base decide el precio, la duración y el profesional. Si dos personas piden el mismo turno, la restricción de exclusión deja entrar solo a una. Falta el control anti-bots (Turnstile), que se agrega al contratar al proveedor.
+
 ## Pendientes generales
 
 - [ ] Confirmar o reemplazar las fotos del prototipo sin licencia comprobada.
