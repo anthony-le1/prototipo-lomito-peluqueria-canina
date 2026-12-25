@@ -36,3 +36,37 @@ begin
     on conflict do nothing;
   end loop;
 end $$;
+
+-- Servicios, extras y horario de ejemplo (precios del prototipo; ficticios).
+do $$
+declare
+  n constant uuid := '11111111-1111-1111-1111-111111111111';
+  s uuid;
+  r record;
+begin
+  if exists (select 1 from public.servicios where negocio_id = n) then return; end if;
+
+  for r in select * from (values
+    ('Baño',         'bano',     'Incluye secado, cepillado y perfume.',              null,         18, 60, 1),
+    ('Baño y corte', 'corte',    'El corte va con baño incluido.',                    null,         28, 100, 2),
+    ('Consulta',     'consulta', 'Revisión completa con veterinario.',                null,         25, 30, 3),
+    ('Osito',        'corte',    'Rizos parejos y ojos despejados.',                  'osito',      34, 100, 10),
+    ('Schnauzer',    'corte',    'Barba, cejas y lomo bien marcados.',                'schnauzer',  32, 90, 11),
+    ('Deslanado',    'corte',    'Menos pelo en casa, sin perder el largo.',          'deslanado',  30, 80, 12)
+  ) as t(nombre, tipo, descripcion, imagen, precio, minutos, orden)
+  loop
+    insert into public.servicios (negocio_id, nombre, tipo, descripcion, imagen, precio_base, duracion_min, orden)
+    values (n, r.nombre, r.tipo, r.descripcion, r.imagen, r.precio, r.minutos, r.orden) returning id into s;
+    if r.tipo <> 'consulta' then
+      insert into public.servicio_tamanos (negocio_id, servicio_id, tamano, recargo, minutos_extra) values
+        (n, s, 'pequeno', 0, 0), (n, s, 'mediano', 6, 20), (n, s, 'grande', 12, 40);
+    end if;
+  end loop;
+
+  insert into public.extras (negocio_id, nombre, precio, minutos) values
+    (n, 'Uñas', 4, 10), (n, 'Oídos', 3, 5), (n, 'Dientes', 6, 10), (n, 'Desenredado', 8, 25);
+
+  insert into public.horario_atencion (negocio_id, dia_semana, abre, cierra)
+  select n, d, case when d = 0 then null else time '09:00' end, case when d = 0 then null else time '19:00' end
+  from generate_series(0, 6) d;
+end $$;

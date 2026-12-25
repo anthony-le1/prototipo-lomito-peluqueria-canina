@@ -28,6 +28,12 @@ export default async function PanelLayout({ children }: LayoutProps<"/panel">) {
               <Link href="/panel/usuarios" className="rounded-full px-4 py-2 hover:bg-secondary">
                 Usuarios
               </Link>
+              <Link href="/panel/servicios" className="rounded-full px-4 py-2 hover:bg-secondary">
+                Servicios
+              </Link>
+              <Link href="/panel/horario" className="rounded-full px-4 py-2 hover:bg-secondary">
+                Horario
+              </Link>
               <Link href="/panel/auditoria" className="rounded-full px-4 py-2 hover:bg-secondary">
                 Auditoría
               </Link>
